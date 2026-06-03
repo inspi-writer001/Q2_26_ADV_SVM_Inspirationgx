@@ -1,0 +1,40 @@
+[package]
+name = "votor-harness"
+version = "0.1.0"
+edition = "2021"
+description = "Measurement harness for Agave banking_stage vs Votor per-round timing budgets"
+
+[[bin]]
+name = "votor-harness"
+path = "src/main.rs"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full", "tracing"] }
+
+# Tracing + tokio-console support
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+console-subscriber = "0.4"
+
+# Percentile statistics (same kind used inside Agave)
+hdrhistogram = "7"
+
+# Random jitter simulation
+rand = "0.8"
+
+# Terminal table output
+comfy-table = "7"
+
+# CLI argument parsing
+clap = { version = "4", features = ["derive", "std"] }
+
+# Colored output
+colored = "2"
+
+# Async channel for pipeline simulation
+crossbeam-channel = "0.5"
+
+[features]
+# Enable tokio-console. Run with: RUST_LOG=info cargo run --features tokio-console
+tokio-console = []

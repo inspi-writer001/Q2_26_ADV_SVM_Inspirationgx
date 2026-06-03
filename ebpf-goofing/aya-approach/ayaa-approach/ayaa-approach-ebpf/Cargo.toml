@@ -1,0 +1,17 @@
+[package]
+name = "ayaa-approach-ebpf"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+ayaa-approach-common = { path = "../ayaa-approach-common" }
+
+aya-ebpf = { workspace = true }
+aya-log-ebpf = { workspace = true }
+
+[build-dependencies]
+which = { workspace = true }
+
+[[bin]]
+name = "ayaa-approach"
+path = "src/main.rs"
