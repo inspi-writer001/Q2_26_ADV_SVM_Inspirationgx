@@ -1,0 +1,43 @@
+[package]
+name = "inspix_harness"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.15", features = ["full", "tracing"] }
+tracing.workspace = true
+console-subscriber = "0.5.0"
+colored = "3.1.1"
+agave-banking-stage-ingress-types = { path = "../../banking-stage-ingress-types", features = [
+    "agave-unstable-api",
+] }
+crossbeam-channel.workspace = true
+solana-runtime.workspace = true
+solana-runtime-transaction.workspace = true
+solana-core.workspace = true
+solana-pubkey.workspace = true
+solana-ledger.workspace = true
+solana-poh.workspace = true
+solana-system-transaction.workspace = true
+solana-perf.workspace = true
+solana-entry.workspace = true
+solana-transaction.workspace = true
+
+
+[features]
+default = ["dev-context-only-utils", "agave-unstable-api"]
+dev-context-only-utils = [
+    "solana-runtime/dev-context-only-utils",
+    "solana-runtime-transaction/dev-context-only-utils",
+    "solana-ledger/dev-context-only-utils",
+    "solana-entry/dev-context-only-utils",
+]
+agave-unstable-api = [
+    "solana-runtime/agave-unstable-api",
+    "solana-runtime-transaction/agave-unstable-api",
+    "solana-core/agave-unstable-api",
+    "solana-ledger/agave-unstable-api",
+    "solana-perf/agave-unstable-api",
+    "solana-poh/agave-unstable-api",
+    "solana-entry/agave-unstable-api",
+]
