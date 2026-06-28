@@ -1,11 +1,6 @@
 [workspace]
 resolver = "2"
-members = [
-    "ayaa-approach",
-    "ayaa-approach-common",
-    "ayaa-approach-ebpf",
-    "votor-harness",
-]
+members = ["ayaa-approach", "ayaa-approach-common", "ayaa-approach-ebpf"]
 default-members = ["ayaa-approach", "ayaa-approach-common"]
 
 [workspace.package]

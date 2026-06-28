@@ -49,12 +49,12 @@ fn try_ayaa_approach(ctx: TracePointContext) -> Result<u32, u32> {
 
     EVENTS.output(&ctx, &data_shred, 0);
 
-    info!(
-        &ctx,
-        "tracepoint sys_enter called pid={} tgid={}",
-        ctx.pid(),
-        ctx.tgid(),
-    );
+    // info!(
+    //     &ctx,
+    //     "tracepoint sys_enter called pid={} tgid={}",
+    //     ctx.pid(),
+    //     ctx.tgid(),
+    // );
     Ok(0)
 }
 

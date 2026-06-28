@@ -1,0 +1,17 @@
+[package]
+name = "packet-router-ebpf"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+packet-router-common = { path = "../packet-router-common" }
+
+aya-ebpf = { workspace = true }
+aya-log-ebpf = { workspace = true }
+
+[build-dependencies]
+which = { workspace = true }
+
+[[bin]]
+name = "packet-router"
+path = "src/main.rs"
