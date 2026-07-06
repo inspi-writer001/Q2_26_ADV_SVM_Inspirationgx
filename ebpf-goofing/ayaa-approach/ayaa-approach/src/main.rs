@@ -11,15 +11,6 @@ use ayaa_approach_common::DataShred;
 use log::{debug, warn};
 use tokio::{io::unix::AsyncFd, signal, task};
 
-fn as_bytes_mut<T>(slot: &mut MaybeUninit<T>) -> &mut [MaybeUninit<u8>] {
-    unsafe {
-        std::slice::from_raw_parts_mut(
-            slot.as_mut_ptr().cast::<MaybeUninit<u8>>(),
-            std::mem::size_of::<T>(),
-        )
-    }
-}
-
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     env_logger::init();
@@ -85,14 +76,6 @@ async fn main() -> anyhow::Result<()> {
                         bytes[head_len..head_len + tail.len()].copy_from_slice(tail);
                         let data = unsafe { (bytes.as_ptr() as *const DataShred).read_unaligned() };
 
-                        // let mut data = MaybeUninit::<DataShred>::uninit();
-                        // let bytes = as_bytes_mut(&mut data);
-                        // debug_assert_eq!(head.len() + tail.len(), bytes.len());
-                        // for (dst, src) in bytes.iter_mut().zip(head.iter().chain(tail)) {
-                        //     dst.write(*src);
-                        // }
-                        // let data = unsafe { data.assume_init() };
-
                         let comm_end = data
                             .comm
                             .iter()
@@ -113,18 +96,6 @@ async fn main() -> anyhow::Result<()> {
             }
         });
     }
-
-    // let comm_end = event
-    //     .comm
-    //     .iter()
-    //     .position(|&b| b == 0)
-    //     .unwrap_or(event.comm.len());
-    // let comm = core::str::from_utf8(&event.comm[..comm_end]).unwrap_or("<invalid>");
-
-    // println!(
-    //     "pid={} tgid={} sys={} comm={}",
-    //     event.pid, event.tgid, event.sysnbr, comm
-    // );
 
     let ctrl_c = signal::ctrl_c();
     println!("Waiting for Ctrl-C...");

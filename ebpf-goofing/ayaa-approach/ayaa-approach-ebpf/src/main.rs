@@ -32,14 +32,10 @@ fn try_ayaa_approach(ctx: TracePointContext) -> Result<u32, u32> {
             Ok(value) => comm16 = value,
             Err(_some_error) => (),
         }
-
-        // comm16 = bpf_get_current_comm().unwrap();
     }
 
     let mut comm = [0u8; 20];
     comm[..16].copy_from_slice(&comm16);
-
-    // let sysnbr: i64 = unsafe { ctx.read_at::<i64>(0).expect("failed to read") };
 
     let data_shred = DataShred {
         pid: ctx.pid(),
@@ -49,12 +45,6 @@ fn try_ayaa_approach(ctx: TracePointContext) -> Result<u32, u32> {
 
     EVENTS.output(&ctx, &data_shred, 0);
 
-    // info!(
-    //     &ctx,
-    //     "tracepoint sys_enter called pid={} tgid={}",
-    //     ctx.pid(),
-    //     ctx.tgid(),
-    // );
     Ok(0)
 }
 
